@@ -1,0 +1,62 @@
+# Docker Compose 统一管理脚本
+
+version: '3.8'
+
+services:
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: breath_backend
+    environment:
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - DEBUG=false
+    volumes:
+      - backend_data:/app/data
+    networks:
+      - breath_network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/api/system/status')"]
+      interval: 30s
+      timeout: 30s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: breath_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - breath_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/api/system/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+networks:
+  breath_network:
+    driver: bridge
+
+volumes:
+  backend_data:
+    driver: local
+
+# 扩展服务配置，包含开发环境支持
+x-development: &development
+  profiles:
+    - dev
+  environment:
+    - DEBUG=true
+  volumes:
+    - ./logs:/app/logs

@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(ls:*)",
+      "Bash(python:*)",
+      "Bash(npm install)",
+      "Bash(curl:*)",
+      "Bash(chmod:*)",
+      "Bash(pip install:*)",
+      "Bash(docker-compose:*)",
+      "Bash(docker compose:*)",
+      "Bash(docker:*)",
+      "Bash(brew install:*)",
+      "Bash(open:*)",
+      "Bash(brew services start:*)",
+      "Bash(pgrep:*)",
+      "Bash(source:*)",
+      "Bash(PYTHONPATH=. python app/main.py)",
+      "Bash(npm run dev:*)",
+      "Bash(brew uninstall:*)",
+      "Bash(./docker-manage.sh:*)",
+      "Bash(./stop-dev.sh:*)",
+      "Bash(./start-dev.sh:*)"
+    ],
+    "deny": []
+  }
+}
