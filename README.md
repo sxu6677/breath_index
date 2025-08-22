@@ -585,7 +585,8 @@ docker-compose ps
 ### 其他技术文档
 - 📋 [统一命令文档](./UNIFIED_COMMANDS.md) - 所有可用命令的参考
 - 🐳 [Docker部署文档](./DOCKER_DEPLOY.md) - 基础Docker部署说明
-- 🔧 各种问题修复文档（在项目根目录）
+- 🧪 [部署测试脚本](./test-deployment.sh) - Docker部署验证工具
+- 📁 [历史文档归档](./archive/) - 旧版修复文档和历史记录
 
 ---
 

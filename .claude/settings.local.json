@@ -21,7 +21,9 @@
       "Bash(brew uninstall:*)",
       "Bash(./docker-manage.sh:*)",
       "Bash(./stop-dev.sh:*)",
-      "Bash(./start-dev.sh:*)"
+      "Bash(./start-dev.sh:*)",
+      "Bash(find:*)",
+      "Bash(git rm:*)"
     ],
     "deny": []
   }
